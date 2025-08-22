@@ -1,0 +1,93 @@
+aimport React from "react";
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Progress } from "@/components/ui/progress";
+import { Play, BookOpen, Info, Star } from "lucide-react";
+
+export default function App() {
+  return (
+    <div className="min-h-screen bg-[#0A0F1C] text-white flex flex-col items-center p-6">
+      {/* Header with Logo */}
+      <header className="w-full max-w-5xl flex justify-between items-center mb-8">
+        <h1 className="text-3xl font-bold text-cyan-400">T3ST 2 EARN</h1>
+        <Button variant="outline" className="text-cyan-400 border-cyan-400">
+          Login
+        </Button>
+      </header>
+
+      {/* Main Dashboard Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-5xl">
+        {/* Progress + Earnings */}
+        <Card className="bg-[#111827] border-cyan-500">
+          <CardHeader>
+            <CardTitle className="text-xl text-cyan-400">Progress Tracker</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="mb-2">Session: 3 hours</p>
+            <Progress value={40} className="mb-4" />
+            <p className="text-lg font-semibold">Total Earnings: $120</p>
+          </CardContent>
+        </Card>
+
+        {/* Start Testing */}
+        <Card className="bg-[#111827] border-cyan-500 flex flex-col justify-center items-center">
+          <CardContent className="text-center">
+            <Play className="w-12 h-12 text-cyan-400 mx-auto mb-4" />
+            <Button className="bg-cyan-500 text-black font-bold px-6 py-3 rounded-xl">
+              Start Testing
+            </Button>
+          </CardContent>
+        </Card>
+
+        {/* Learning Hub */}
+        <Card className="bg-[#111827] border-cyan-500">
+          <CardHeader>
+            <CardTitle className="text-xl text-cyan-400 flex items-center gap-2">
+              <BookOpen className="w-5 h-5" /> Learning Hub
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p>Interactive lessons to improve your testing skills and earn more.</p>
+            <Button className="mt-4 bg-cyan-500 text-black">Start Learning</Button>
+          </CardContent>
+        </Card>
+
+        {/* How it Works */}
+        <Card className="bg-[#111827] border-cyan-500">
+          <CardHeader>
+            <CardTitle className="text-xl text-cyan-400 flex items-center gap-2">
+              <Info className="w-5 h-5" /> Get to Know
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p>
+              Learn how T3ST 2 EARN works, track your progress, and discover tips
+              for maximizing your rewards.
+            </p>
+          </CardContent>
+        </Card>
+
+        {/* Mr Beast Approved Apps */}
+        <Card className="bg-[#111827] border-cyan-500 md:col-span-2">
+          <CardHeader>
+            <CardTitle className="text-xl text-cyan-400 flex items-center gap-2">
+              <Star className="w-5 h-5 text-yellow-400" /> Mr Beast Approved Apps
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {["App A", "App B", "App C", "App D"].map((app, idx) => (
+              <motion.div
+                key={idx}
+                whileHover={{ scale: 1.05 }}
+                className="bg-[#1F2937] p-4 rounded-xl text-center shadow-md cursor-pointer border border-cyan-500"
+              >
+                {app}
+              </motion.div>
+            ))}
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+}
